@@ -1,0 +1,30 @@
+@startuml
+package entity {
+  class BankAccount {
+    +UUID id
+    +String iban
+    +String ownerName
+    +BigDecimal balance
+    +String type
+    +Instant createdAt
+    +Instant updatedAt
+    +Long version
+  }
+}
+
+package controller {
+  class BankAccountController
+}
+
+package service {
+  class BankAccountService
+}
+
+package repository {
+  class BankAccountRepository
+}
+
+BankAccountController --> BankAccountService
+BankAccountService --> BankAccountRepository
+BankAccountRepository --> BankAccount
+@enduml
